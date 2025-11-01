@@ -64,31 +64,21 @@
     }
     .caret{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #0f172a; opacity:.65}
 
-    /* ===== Main wrapper (Typebot card) ===== */
+    /* ===== Main wrapper (Typebot) ===== */
     .hero{
-      padding:32px 16px 24px;
-      background:
-        radial-gradient(1200px 800px at 70% -20%, #ffd8ea 0, transparent 60%),
-        linear-gradient(180deg, rgba(236,9,120,.05), transparent 60%);
+      width:100%;
+      height:calc(100vh - 80px);
+      margin:0;
+      padding:0;
+      border:0;
+      background:transparent;
     }
-    .shell{
-      max-width:1200px; margin:0 auto;
-      display:grid; grid-template-columns:1fr; gap:16px;
+    .hero iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
     }
-    .card{
-      width:100%; background:white; border:1px solid #f1f5f9; border-radius:var(--radius);
-      box-shadow:0 8px 30px rgba(236,9,120,.08);
-      overflow:hidden;
-    }
-    .card-head{
-      padding:14px 16px; display:flex; align-items:center; gap:10px;
-      border-bottom:1px solid #f1f5f9;
-      background:linear-gradient(180deg, #fff, #fff8fc);
-    }
-    .status-dot{height:10px;width:10px;border-radius:999px;background:var(--pink)}
-    .card-title{font-weight:700; color:#111827}
-    .iframe-wrap{height:70vh; min-height:520px; background:#fff}
-    .iframe-wrap iframe{width:100%; height:100%; border:0; display:block}
 
     /* ===== Footer ===== */
     footer{
@@ -140,6 +130,9 @@
     @media (max-width: 920px){
       .menu{display:none}
       .hamb{display:block}
+      .hero{
+        height:calc(100vh - 70px);
+      }
     }
     @media (min-width: 921px){
       .hamb{display:none}
@@ -199,16 +192,7 @@
 
   <!-- ===== MAIN (Typebot) ===== -->
   <main class="hero">
-    <div class="shell">
-      <section class="card" aria-label="Atendimento">
-        <div class="iframe-wrap">
-          <iframe id="typebot-iframe" src="#" allowfullscreen loading="lazy" title="Atendimento Online"></iframe>
-        </div>
-      </section>
-
-      <section class="legal" style="text-align:center; font-size:.9rem; color:#475569;">
-      </section>
-    </div>
+    <iframe id="typebot-iframe" allowfullscreen title="Atendimento Online"></iframe>
   </main>
 
   <!-- ===== FOOTER ===== -->
@@ -319,7 +303,9 @@
       var params = window.location.search || "";
       // Define o src do iframe incluindo parâmetros
       var iframe = document.getElementById('typebot-iframe');
-      iframe.src = baseUrl + params;
+      if (iframe) {
+        iframe.src = baseUrl + params;
+      }
     })();
   </script>
 </body>
