@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+hts-cache/
+hts-log.txt
+node_modules/
+.env
+
